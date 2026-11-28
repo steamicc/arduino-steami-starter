@@ -35,6 +35,9 @@ class SuivreImageWorkflowTest(unittest.TestCase):
         self.assertIn("repositories: arduino-steami-starter", jeton)
         # La garde relance une fois un check rouge (gh run rerun).
         self.assertIn("permission-actions: write", jeton)
+        # La garde rebase une PR en retard : pousser une branche qui reprend
+        # des changements de .github/workflows/ demande cette permission.
+        self.assertIn("permission-workflows: write", jeton)
 
     def test_fusion_automatique_par_la_garde_commune(self):
         fusion = etape(self.texte, "Activer la fusion automatique")
