@@ -80,6 +80,10 @@ jobs:
           repositories: arduino-steami-starter
           permission-contents: write
           permission-pull-requests: write
+          # Workflows : la garde rebase une PR en retard (gh pr update-branch
+          # --rebase) ; si la branche par défaut a reçu des changements de
+          # .github/workflows/, GitHub refuse ce push sans cette permission.
+          permission-workflows: write
           # La garde relance une fois un « compiler » rouge (gh run rerun).
           permission-actions: write
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
