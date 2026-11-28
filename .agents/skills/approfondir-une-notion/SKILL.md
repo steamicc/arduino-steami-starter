@@ -41,13 +41,22 @@ Demande s'il veut vérifier qu'il a compris avec un quiz. S'il accepte, suis la 
 
 | Notion | Où la trouver |
 |---|---|
-| `setup()`, `loop()`, `pinMode`, `digitalWrite`, `delay` | https://wiki.steami.cc/docs/software/arduino/premiers-programmes |
-| Variables, types, `if`, `for`, `while`, fonctions | le programme de départ `src/main.cpp`, puis https://wiki.steami.cc/docs/software/arduino/premiers-programmes |
-| LED RGB, boutons A, B et MENU, buzzer | https://wiki.steami.cc/docs/software/arduino/premiers-programmes |
-| `Serial` et la console série | https://wiki.steami.cc/docs/software/arduino/premiers-programmes |
-| `#include`, bibliothèques et drivers STeaMi | https://wiki.steami.cc/docs/software/arduino/bibliotheques |
-| Capteurs et microphone | https://wiki.steami.cc/docs/software/arduino/capteurs |
-| Écran : `SteamiDisplay`, `SteamiScreen`, widgets, `SteamiHistory` | https://wiki.steami.cc/docs/software/arduino/ecran |
-| Microphone : `SteamiIMP34DT05` | https://wiki.steami.cc/docs/software/arduino/exemples/imp34dt05 |
-| Compiler, téléverser, Codespace | https://wiki.steami.cc/docs/software/arduino/codespace |
+| `setup()`, `loop()`, `pinMode`, `digitalWrite`, `delay` | https://wiki.steami.cc/docs/software/arduino/premiers-programmes/ |
+| Variables, types, `if`, `for`, `while`, fonctions | le programme de départ `src/main.cpp`, puis https://wiki.steami.cc/docs/software/arduino/premiers-programmes/ |
+| LED RGB, boutons A, B et MENU, buzzer | https://wiki.steami.cc/docs/software/arduino/premiers-programmes/ |
+| `Serial` et la console série | https://wiki.steami.cc/docs/software/arduino/premiers-programmes/ |
+| `#include`, bibliothèques et drivers STeaMi | https://wiki.steami.cc/docs/software/arduino/installation/ |
+| Capteurs : lequel répond selon la version de la carte | https://wiki.steami.cc/docs/software/arduino/capteurs/ |
+| Mouvement : accéléromètre, gyroscope, secousse | https://wiki.steami.cc/docs/software/arduino/capteurs/mouvement/ |
+| Boussole : magnétomètre, cap, calibration | https://wiki.steami.cc/docs/software/arduino/capteurs/boussole/ |
+| Distance | https://wiki.steami.cc/docs/software/arduino/capteurs/distance/ |
+| Température, humidité, pression | https://wiki.steami.cc/docs/software/arduino/capteurs/environnement/ |
+| Lumière, couleur, gestes (V1a et V1b seulement) | https://wiki.steami.cc/docs/software/arduino/capteurs/lumiere/ |
+| Batterie | https://wiki.steami.cc/docs/software/arduino/capteurs/batterie/ |
+| Microphone : `SteamiIMP34DT05` | https://wiki.steami.cc/docs/software/arduino/capteurs/microphone/, puis les exemples : https://wiki.steami.cc/docs/software/arduino/exemples/imp34dt05/ |
+| Boutons avec `SteamiButtons`, D-PAD | https://wiki.steami.cc/docs/software/arduino/io/ |
+| Écran : `SteamiDisplay`, `SteamiScreen`, widgets, `SteamiHistory` | https://wiki.steami.cc/docs/software/arduino/ecran/ |
+| Fichier sur le disque USB de la carte | https://wiki.steami.cc/docs/software/arduino/stockage/ |
+| Bluetooth | https://wiki.steami.cc/docs/software/arduino/communication/ |
+| Compiler, téléverser, Codespace | https://wiki.steami.cc/docs/software/arduino/outils/codespace/ |
 | Référence du langage Arduino | https://docs.arduino.cc/language-reference/ |
