@@ -10,7 +10,7 @@ import pathlib
 import unittest
 
 GARDE = pathlib.Path(__file__).resolve().parent.parent / ".github" / "scripts" / "garde-fusion-auto.sh"
-EMPREINTE = "661489204d121fe3a25dbeb533fab7123f77001dda9f138bc6a157506b983324"
+EMPREINTE = "35c146bd209a4127ede43aabed5907e6e03c67c7efb0cbc4fa2ffda4cc10515d"
 
 
 class GardeCommuneTest(unittest.TestCase):

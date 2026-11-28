@@ -30,9 +30,11 @@
 # Fusion automatique : la garde commune .github/scripts/garde-fusion-auto.sh
 # (copie à l'identique, vérifiée par tests/test_garde_fusion_auto.py) l'active
 # en squash si le check « compiler » est exigé sur la branche par défaut et si
-# l'App ne peut pas contourner ce ruleset. Elle relance une fois un « compiler »
-# rouge, puis fait échouer ce workflow. Pour garder une PR ouverte (fusion à la
-# main), la passer en brouillon ou lui mettre l'étiquette « garder-ouverte ».
+# l'App ne peut pas contourner ce ruleset. Devant un « compiler » rouge, elle
+# rebase la branche de la PR si elle est en retard sur la branche par défaut
+# (les checks repartent) ; sinon elle le relance une fois, puis fait échouer ce
+# workflow. Pour garder une PR ouverte (fusion à la main), la passer en
+# brouillon ou lui mettre l'étiquette « garder-ouverte ».
 #
 # Les écritures (push, PR, fermeture, fusion, relance) passent par le jeton de
 # l'App de l'organisation (secrets RELEASE_APP_ID et RELEASE_APP_SECRET),
