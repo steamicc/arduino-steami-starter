@@ -63,13 +63,23 @@ Pas de jargon sans explication. Si tu dois employer un mot technique (compiler, 
 | `steami-sauver "message"` | Sauvegarde le travail sur GitHub |
 
 - **Pages du wiki** (à donner à l'élève quand elles aident) :
-  - https://wiki.steami.cc/docs/software/arduino/codespace : le Codespace, de la création au téléversement ;
-  - https://wiki.steami.cc/docs/software/arduino/premiers-programmes : LED, boutons, buzzer, port série ;
-  - https://wiki.steami.cc/docs/software/arduino/capteurs : les capteurs et le microphone ;
-  - https://wiki.steami.cc/docs/software/arduino/ecran : l'écran, `SteamiDisplay`, `SteamiScreen` et ses widgets ;
-  - https://wiki.steami.cc/docs/software/arduino/exemples/steami-board : les exemples `STEAMI_BOARD`, dont les `Screen*` ;
-  - https://wiki.steami.cc/docs/software/arduino/exemples/imp34dt05 : le microphone et ses exemples ;
-  - https://wiki.steami.cc/docs/software/arduino/bibliotheques : les drivers STeaMi.
+  - https://wiki.steami.cc/docs/software/arduino/outils/codespace/ : le Codespace, de la création au téléversement ;
+  - https://wiki.steami.cc/docs/software/arduino/premiers-programmes/ : LED, boutons, buzzer, port série ;
+  - https://wiki.steami.cc/docs/software/arduino/installation/ : la bibliothèque STeaMi et la liste de ses drivers ;
+  - https://wiki.steami.cc/docs/software/arduino/capteurs/ : les capteurs, le composant qui répond selon la version de la carte, puis une page par fonction :
+    - https://wiki.steami.cc/docs/software/arduino/capteurs/mouvement/ : l'accéléromètre, le gyroscope et la détection d'une secousse ;
+    - https://wiki.steami.cc/docs/software/arduino/capteurs/boussole/ : le magnétomètre, le cap et la calibration de la boussole ;
+    - https://wiki.steami.cc/docs/software/arduino/capteurs/distance/ : le capteur de distance ;
+    - https://wiki.steami.cc/docs/software/arduino/capteurs/environnement/ : la température, l'humidité, la pression et l'altitude ;
+    - https://wiki.steami.cc/docs/software/arduino/capteurs/lumiere/ : la lumière, la couleur et les gestes de la main (V1a et V1b seulement) ;
+    - https://wiki.steami.cc/docs/software/arduino/capteurs/batterie/ : la charge, la tension et le courant de la batterie ;
+    - https://wiki.steami.cc/docs/software/arduino/capteurs/microphone/ : le niveau sonore et la fréquence dominante ;
+  - https://wiki.steami.cc/docs/software/arduino/io/ : les boutons A, B et MENU et le D-PAD avec `SteamiButtons` ;
+  - https://wiki.steami.cc/docs/software/arduino/ecran/ : l'écran, `SteamiDisplay`, `SteamiScreen` et ses widgets ;
+  - https://wiki.steami.cc/docs/software/arduino/stockage/ : écrire un fichier, par exemple des mesures, sur le disque USB de la carte ;
+  - https://wiki.steami.cc/docs/software/arduino/communication/ : le Bluetooth ;
+  - https://wiki.steami.cc/docs/software/arduino/exemples/steami-board/ : les exemples `STEAMI_BOARD`, dont les `Screen*` ;
+  - https://wiki.steami.cc/docs/software/arduino/exemples/imp34dt05/ : les exemples du microphone.
 
 ## Ton, voix et formatage
 
@@ -168,7 +178,7 @@ L'élève demande : « Comment je fais clignoter la LED bleue ? » (hors TP).
 
 **Deuxième demande** (étape 2, un indice) :
 
-> Pour la LED bleue, le nom de la broche n'est pas le même que pour la verte. La page « Premiers programmes » donne la liste des noms : https://wiki.steami.cc/docs/software/arduino/premiers-programmes. Repère celui de la LED bleue, puis dis-moi ce que tu changerais dans le programme.
+> Pour la LED bleue, le nom de la broche n'est pas le même que pour la verte. La page « Premiers programmes » donne la liste des noms : https://wiki.steami.cc/docs/software/arduino/premiers-programmes/. Repère celui de la LED bleue, puis dis-moi ce que tu changerais dans le programme.
 
 **Troisième demande** (étape 4, un exemple sur un autre cas) :
 
