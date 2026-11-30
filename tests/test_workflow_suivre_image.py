@@ -67,6 +67,36 @@ class SuivreImageWorkflowTest(unittest.TestCase):
         ouvrir = etape(self.texte, "Ouvrir la PR")
         self.assertIn("steps.image.outputs.action == 'branche'", ouvrir)
 
+    def test_platformio_ini_copie_de_l_image(self):
+        # Le starter suit l'image : platformio.ini est remplacé par celui que
+        # l'image amorce, lu au tag devcontainer-<version> (jamais la lib).
+        ouvrir = etape(self.texte, "Ouvrir la PR")
+        self.assertIn(
+            "repos/steamicc/arduino-steami-devcontainer/contents/.devcontainer/source/amorcage/platformio.ini?ref=devcontainer-$NOUVELLE",
+            ouvrir,
+        )
+        self.assertIn("application/vnd.github.raw", ouvrir)
+        # Lu avec le jeton du workflow (lecture seule), pas celui de l'App
+        # limité au starter.
+        self.assertIn("LECTURE: ${{ github.token }}", ouvrir)
+        self.assertIn('GH_TOKEN="$LECTURE" gh api', ouvrir)
+        # Écrit dans platformio.ini, dans le même commit que devcontainer.json,
+        # avant ce commit.
+        self.assertIn('> "$copie"', ouvrir)
+        self.assertIn('cp "$copie" platformio.ini', ouvrir)
+        self.assertLess(ouvrir.index('cp "$copie" platformio.ini'), ouvrir.index("git commit -am"))
+        # Copie vide : échec bruyant plutôt qu'un platformio.ini vide.
+        self.assertIn('test -s "$copie"', ouvrir)
+
+    def test_corps_de_pr_sans_verification_manuelle(self):
+        ouvrir = etape(self.texte, "Ouvrir la PR")
+        self.assertNotIn("À vérifier avant de fusionner", ouvrir)
+        self.assertIn("platformio.ini", ouvrir.split("--body", 1)[1])
+
+    def test_en_tete_cite_platformio_ini(self):
+        en_tete = self.texte.split("\nname: suivre-image\n", 1)[0]
+        self.assertIn("amorcage/platformio.ini", en_tete)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,57 @@
+# =====================================================================
+# prevenir-wiki.yml : prévient le wiki quand l'image du Codespace change.
+#
+# Déclencheur : un push sur main qui modifie .devcontainer/devcontainer.json
+# (en pratique, la fusion d'une PR « chore: passer à l'image AAAA.MM.N » de
+# suivre-image.yml).
+#
+# Effet : lance le workflow suivre-outils-arduino.yml de steamicc/wiki_steami
+# (workflow_dispatch). Ce robot du wiki relit l'image épinglée ici et met à
+# jour les versions d'outils Arduino affichées par le wiki (celles du
+# Codespace). Un lancement perdu ou en échec n'est pas grave : le cron
+# quotidien de suivre-outils-arduino.yml rattrape. L'étape qui lance est donc
+# continue-on-error : un échec laisse un avertissement, pas une croix rouge.
+#
+# Jeton : l'App de l'organisation (secrets RELEASE_APP_ID et
+# RELEASE_APP_SECRET), limité au dépôt wiki_steami et à la seule permission
+# actions: write. Le jeton du workflow n'a aucun droit.
+#
+# Neutralisé dans les dépôts d'élèves créés depuis ce modèle.
+# =====================================================================
+name: prevenir-wiki
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .devcontainer/devcontainer.json
+
+permissions: {}
+
+jobs:
+  prevenir:
+    # Sans cette condition, chaque dépôt d'élève (créé depuis ce modèle)
+    # tenterait de lancer le robot du wiki.
+    if: github.repository == 'steamicc/arduino-steami-starter'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Jeton de l'App
+        id: app
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_SECRET }}
+          owner: steamicc
+          repositories: wiki_steami
+          permission-actions: write
+      - name: Prévenir le wiki
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          set -euo pipefail
+          if ! gh workflow run suivre-outils-arduino.yml -R steamicc/wiki_steami; then
+            echo "::warning::lancement de suivre-outils-arduino.yml (steamicc/wiki_steami) impossible : le cron du wiki rattrapera"
+            exit 1
+          fi
+          echo "suivre-outils-arduino.yml lancé dans steamicc/wiki_steami."
