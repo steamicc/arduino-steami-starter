@@ -28,7 +28,7 @@ class SuivreImageWorkflowTest(unittest.TestCase):
 
     def test_jeton_de_l_app_limite_au_depot(self):
         jeton = etape(self.texte, "Jeton de l'App")
-        self.assertIn("actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0", jeton)
+        self.assertIn("actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0", jeton)
         self.assertIn("client-id: ${{ secrets.RELEASE_APP_ID }}", jeton)
         self.assertIn("private-key: ${{ secrets.RELEASE_APP_SECRET }}", jeton)
         self.assertIn("owner: steamicc", jeton)
