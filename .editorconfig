@@ -1,0 +1,28 @@
+# EditorConfig : https://editorconfig.org
+# Reprend le style déjà en usage dans ce dépôt.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{c,cpp,h,hpp,ino}]
+indent_style = space
+indent_size = 2
+
+[*.py]
+indent_style = space
+indent_size = 4
+
+[*.{json,yml,yaml,sh}]
+indent_style = space
+indent_size = 2
+
+# Ce fichier est indenté de 4 espaces.
+[.vscode/settings.json]
+indent_size = 4
+
+[*.md]
+trim_trailing_whitespace = false
