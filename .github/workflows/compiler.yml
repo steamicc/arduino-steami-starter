@@ -31,6 +31,23 @@ jobs:
           etiquette=$(python3 -c 'import json; print(json.load(open(".devcontainer/devcontainer.json"))["image"].rsplit(":", 1)[1])')
           [[ "$etiquette" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]+$ ]] || { echo "✗ étiquette d'image inattendue : $etiquette"; exit 1; }
           echo "etiquette=$etiquette" >> "$GITHUB_OUTPUT"
+      # platformio.ini suit l'image (suivre-image.yml le copie) : un écart
+      # fait échouer « image », donc « compiler », le check exigé. La
+      # compilation seule ne le verrait pas : elle a du réseau, PlatformIO
+      # y télécharge les versions que demande platformio.ini.
+      - name: Comparer platformio.ini à celui de l'image
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETIQUETTE: ${{ steps.lire.outputs.etiquette }}
+        run: |
+          set -euo pipefail
+          image="$RUNNER_TEMP/platformio-image.ini"
+          gh api -H "Accept: application/vnd.github.raw" \
+            "repos/steamicc/arduino-steami-devcontainer/contents/.devcontainer/source/amorcage/platformio.ini?ref=devcontainer-$ETIQUETTE" > "$image"
+          diff -u "$image" platformio.ini || {
+            echo "::error::platformio.ini diffère de .devcontainer/source/amorcage/platformio.ini de l'image devcontainer-$ETIQUETTE : le copier tel quel"
+            exit 1
+          }
   compiler:
     needs: image
     # Un check obligatoire sauté compte comme réussi : « compiler » tourne donc

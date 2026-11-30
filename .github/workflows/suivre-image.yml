@@ -4,6 +4,10 @@
 # Ce qui est épinglé : la ligne « image » de .devcontainer/devcontainer.json
 # (ghcr.io/steamicc/arduino-steami-devcontainer:AAAA.MM.N). C'est la seule
 # source de la version : compiler.yml la lit pour compiler dans la même image.
+# platformio.ini suit aussi l'image : à chaque nouvelle version, il est
+# remplacé par .devcontainer/source/amorcage/platformio.ini du dépôt
+# steamicc/arduino-steami-devcontainer au tag devcontainer-AAAA.MM.N (jamais
+# lu dans la bibliothèque). compiler.yml vérifie qu'ils restent identiques.
 #
 # Déclencheurs :
 #   - une fois par jour à 06:47 UTC (cron « 47 6 * * * »), en filet ;
@@ -22,7 +26,8 @@
 #   - branche chore/image-AAAA.MM.N sans PR (une ouverture de PR ratée) : si
 #     tous ses commits sont du robot, la PR est ouverte dessus ; sinon un
 #     avertissement demande de la traiter à la main ;
-#   - sinon : branche, commit et PR « chore: passer à l'image AAAA.MM.N ».
+#   - sinon : branche, commit (devcontainer.json et platformio.ini) et PR
+#     « chore: passer à l'image AAAA.MM.N ».
 # Les autres PR ouvertes du robot (chore/image-*) sont ensuite fermées avec
 # « Superseded by #N. ». Leur branche est supprimée, sauf si elle porte un
 # commit qui n'est pas du robot.
@@ -164,11 +169,19 @@ jobs:
           NOUVELLE: ${{ steps.image.outputs.nouvelle }}
           BRANCHE: ${{ steps.image.outputs.branche }}
           APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          # Lecture du dépôt de l'image : le jeton de l'App est limité au starter.
+          LECTURE: ${{ github.token }}
         run: |
           set -euo pipefail
           if [ "$ACTION" = nouvelle ]; then
             sed -i -E "s#(arduino-steami-devcontainer:)[0-9]{4}\.[0-9]{2}\.[0-9]+#\1$NOUVELLE#" .devcontainer/devcontainer.json
             git diff --quiet && { echo "✗ rien à modifier"; exit 1; }
+            # platformio.ini suit l'image : celui qu'elle amorce, au même tag.
+            copie="$RUNNER_TEMP/platformio.ini"
+            GH_TOKEN="$LECTURE" gh api -H "Accept: application/vnd.github.raw" \
+              "repos/steamicc/arduino-steami-devcontainer/contents/.devcontainer/source/amorcage/platformio.ini?ref=devcontainer-$NOUVELLE" > "$copie"
+            test -s "$copie" || { echo "::error::platformio.ini vide dans l'image devcontainer-$NOUVELLE"; exit 1; }
+            cp "$copie" platformio.ini
             id_bot=$(gh api "/users/${APP_SLUG}[bot]" --jq .id)
             git config user.name "${APP_SLUG}[bot]"
             git config user.email "${id_bot}+${APP_SLUG}[bot]@users.noreply.github.com"
@@ -180,9 +193,9 @@ jobs:
             --title "chore: passer à l'image $NOUVELLE" \
             --body "Nouvelle image du Codespace : [devcontainer-$NOUVELLE](https://github.com/steamicc/arduino-steami-devcontainer/releases/tag/devcontainer-$NOUVELLE) (\`ghcr.io/steamicc/arduino-steami-devcontainer:$NOUVELLE\`).
 
-          Le workflow \`compiler\` (qui lit la version dans \`.devcontainer/devcontainer.json\`) vérifie cette branche. La PR se fusionne seule dès qu'il est vert.
+          \`platformio.ini\` est copié de \`.devcontainer/source/amorcage/platformio.ini\` de l'image, au même tag.
 
-          À vérifier avant de fusionner : \`platformio.ini\` doit rester identique à \`.devcontainer/source/amorcage/platformio.ini\` de l'image (le copier si besoin).")
+          Le workflow \`compiler\` (qui lit la version dans \`.devcontainer/devcontainer.json\`) vérifie cette branche, y compris que \`platformio.ini\` est identique à celui de l'image. La PR se fusionne seule dès qu'il est vert.")
           numero=${url##*/}
           if ! [[ "$numero" =~ ^[0-9]+$ ]]; then
             echo "::error::numéro de la PR introuvable dans « $url »"
