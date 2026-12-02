@@ -1,3 +1,4 @@
 .pio/
 .steami/
+.vscode/c_cpp_properties.json
 __pycache__/

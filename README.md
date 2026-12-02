@@ -25,9 +25,9 @@ Dans **votre** nouveau dépôt : **Code** → onglet **Codespaces** → **Create
 | `steami-televerser` | prépare l'envoi du programme vers la carte |
 | `steami-sauver ["message"]` | sauvegarde votre travail sur GitHub |
 
-Les drivers et les exemples sont **les mêmes que dans l'Arduino IDE** (Fichier → Exemples → STeaMi) : c'est la bibliothèque `STeaMi`, qu'on inclut par `#include <STeaMi.h>` ou par composant (`#include <SteamiLIS2MDL.h>` pour la classe `SteamiLIS2MDL`). Les sources des exemples sont dans `/opt/steami/libs/STeaMi/examples/<COMPOSANT>/<Exemple>/<Exemple>.ino`. Les noms ne tiennent pas compte de la casse : `steami-compiler lis2mdl/basicreader` fonctionne aussi.
+Les drivers et les exemples sont **les mêmes que dans l'Arduino IDE** (Fichier → Exemples → STeaMi) : c'est la bibliothèque `STeaMi`, qu'on inclut par `#include <STeaMi.h>` ou par composant (`#include <SteamiLIS2MDL.h>` pour la classe `SteamiLIS2MDL`). Les sources des exemples sont dans `/opt/steami/libs/STeaMi/examples/<COMPOSANT>/<Exemple>/<Exemple>.ino`. Les noms ne tiennent pas compte de la casse : `steami-compiler lis2mdl/basicreader` fonctionne aussi. La touche **Tab** complète les options, les composants et les exemples dans le terminal.
 
-Ces actions existent aussi dans le menu **Terminal** → **Run Task…** (« STeaMi : compiler », etc.).
+Ces actions existent aussi sous forme de **boutons dans la barre d'état** en bas (**Compiler**, **Compiler et téléverser**, **Téléverser**, **Sauver**), dans la **vue Tâches** de la barre latérale et dans le menu **Terminal** → **Run Task…** (`Ctrl+Shift+B` pour compiler). Les erreurs de compilation apparaissent aussi dans l'onglet **Problèmes**.
 
 Pour commencer : lancez `steami-compiler`. Le programme de départ (`src/main.cpp`) fait clignoter la LED verte et écrit `Bonjour STeaMi !` puis un compteur sur la liaison série.
 
