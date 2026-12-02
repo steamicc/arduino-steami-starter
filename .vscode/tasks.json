@@ -6,31 +6,74 @@
       "type": "shell",
       "command": "steami-compiler",
       "group": { "kind": "build", "isDefault": true },
-      "problemMatcher": []
+      "problemMatcher": "$gcc",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "options": {
+        "statusbar": {
+          "label": "$(tools) Compiler",
+          "detail": "Compiler votre programme (src/)"
+        }
+      }
     },
     {
-      "label": "STeaMi : compiler un exemple",
+      "label": "STeaMi : compiler et téléverser",
       "type": "shell",
-      "command": "steami-compiler ${input:exemple}",
-      "problemMatcher": []
-    },
-    {
-      "label": "STeaMi : copier un exemple",
-      "type": "shell",
-      "command": "steami-copier ${input:exemple}",
-      "problemMatcher": []
+      "command": "steami-compiler && steami-televerser",
+      "group": "build",
+      "problemMatcher": "$gcc",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "options": {
+        "statusbar": {
+          "label": "$(play) Compiler et téléverser",
+          "detail": "Compiler votre programme (src/) puis préparer l'envoi vers la carte"
+        }
+      }
     },
     {
       "label": "STeaMi : téléverser",
       "type": "shell",
       "command": "steami-televerser",
-      "problemMatcher": []
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "options": {
+        "statusbar": {
+          "label": "$(cloud-upload) Téléverser",
+          "detail": "Préparer l'envoi du dernier programme compilé vers la carte"
+        }
+      }
     },
     {
       "label": "STeaMi : sauvegarder",
       "type": "shell",
       "command": "steami-sauver",
-      "problemMatcher": []
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "options": {
+        "statusbar": {
+          "label": "$(save) Sauver",
+          "detail": "Sauvegarder votre travail sur GitHub"
+        }
+      }
+    },
+    {
+      "label": "STeaMi : compiler un exemple",
+      "type": "shell",
+      "command": "steami-compiler ${input:exemple}",
+      "problemMatcher": "$gcc",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "options": {
+        "statusbar": { "hide": true }
+      }
+    },
+    {
+      "label": "STeaMi : copier un exemple",
+      "type": "shell",
+      "command": "steami-copier ${input:exemple}",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "options": {
+        "statusbar": { "hide": true }
+      }
     }
   ],
   "inputs": [
