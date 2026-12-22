@@ -41,22 +41,22 @@ Demande s'il veut vérifier qu'il a compris avec un quiz. S'il accepte, suis la 
 
 | Notion | Où la trouver |
 |---|---|
-| `setup()`, `loop()`, `pinMode`, `digitalWrite`, `delay` | https://wiki.steami.cc/docs/software/arduino/premiers-programmes/ |
-| Variables, types, `if`, `for`, `while`, fonctions | le programme de départ `src/main.cpp`, puis https://wiki.steami.cc/docs/software/arduino/premiers-programmes/ |
-| LED RGB, boutons A, B et MENU, buzzer | https://wiki.steami.cc/docs/software/arduino/premiers-programmes/ |
-| `Serial` et la console série | https://wiki.steami.cc/docs/software/arduino/premiers-programmes/ |
-| `#include`, bibliothèques et drivers STeaMi | https://wiki.steami.cc/docs/software/arduino/installation/ |
-| Capteurs : lequel répond selon la version de la carte | https://wiki.steami.cc/docs/software/arduino/capteurs/ |
-| Mouvement : accéléromètre, gyroscope, secousse | https://wiki.steami.cc/docs/software/arduino/capteurs/mouvement/ |
-| Boussole : magnétomètre, cap, calibration | https://wiki.steami.cc/docs/software/arduino/capteurs/boussole/ |
-| Distance | https://wiki.steami.cc/docs/software/arduino/capteurs/distance/ |
-| Température, humidité, pression | https://wiki.steami.cc/docs/software/arduino/capteurs/environnement/ |
-| Lumière, couleur, gestes (V1a et V1b seulement) | https://wiki.steami.cc/docs/software/arduino/capteurs/lumiere/ |
-| Batterie | https://wiki.steami.cc/docs/software/arduino/capteurs/batterie/ |
-| Microphone : `SteamiIMP34DT05` | https://wiki.steami.cc/docs/software/arduino/capteurs/microphone/, puis les exemples : https://wiki.steami.cc/docs/software/arduino/exemples/imp34dt05/ |
-| Boutons avec `SteamiButtons`, D-PAD | https://wiki.steami.cc/docs/software/arduino/io/ |
-| Écran : `SteamiDisplay`, `SteamiScreen`, widgets, `SteamiHistory` | https://wiki.steami.cc/docs/software/arduino/ecran/ |
-| Fichier sur le disque USB de la carte | https://wiki.steami.cc/docs/software/arduino/stockage/ |
-| Bluetooth | https://wiki.steami.cc/docs/software/arduino/communication/ |
+| `setup()`, `loop()`, `pinMode`, `digitalWrite`, `delay` | https://wiki.steami.cc/docs/software/arduino/apprendre/premiers-programmes/ |
+| Variables, types, `if`, `for`, `while`, fonctions | le programme de départ `src/main.cpp`, puis https://wiki.steami.cc/docs/software/arduino/apprendre/premiers-programmes/ |
+| LED RGB, boutons A, B et MENU, buzzer | https://wiki.steami.cc/docs/software/arduino/apprendre/premiers-programmes/ |
+| `Serial` et la console série | https://wiki.steami.cc/docs/software/arduino/apprendre/premiers-programmes/ |
+| `#include`, bibliothèques et drivers STeaMi | https://wiki.steami.cc/docs/software/arduino/demarrer/installation/ |
+| Capteurs : lequel répond selon la version de la carte | https://wiki.steami.cc/docs/software/arduino/explorer/ |
+| Mouvement : accéléromètre, gyroscope, secousse | https://wiki.steami.cc/docs/software/arduino/explorer/mouvement/ |
+| Boussole : magnétomètre, cap, calibration | https://wiki.steami.cc/docs/software/arduino/explorer/mouvement/boussole/ |
+| Distance | https://wiki.steami.cc/docs/software/arduino/explorer/distance/ |
+| Température, humidité, pression | https://wiki.steami.cc/docs/software/arduino/explorer/environnement/ |
+| Lumière, couleur, gestes (V1a et V1b seulement) | https://wiki.steami.cc/docs/software/arduino/explorer/lumiere/ |
+| Batterie | https://wiki.steami.cc/docs/software/arduino/explorer/batterie/ |
+| Microphone : `SteamiIMP34DT05` | https://wiki.steami.cc/docs/software/arduino/explorer/son/microphone/, puis les exemples : https://wiki.steami.cc/docs/software/arduino/reference/exemples/imp34dt05/ |
+| Boutons avec `SteamiButtons`, D-PAD | https://wiki.steami.cc/docs/software/arduino/explorer/led-boutons/ |
+| Écran : `SteamiDisplay`, `SteamiScreen`, widgets, `SteamiHistory` | https://wiki.steami.cc/docs/software/arduino/explorer/ecran/ |
+| Fichier sur le disque USB de la carte | https://wiki.steami.cc/docs/software/arduino/explorer/fichiers/ |
+| Bluetooth | https://wiki.steami.cc/docs/software/arduino/explorer/radio/ |
 | Compiler, téléverser, Codespace | https://wiki.steami.cc/docs/software/arduino/outils/codespace/ |
 | Référence du langage Arduino | https://docs.arduino.cc/language-reference/ |
