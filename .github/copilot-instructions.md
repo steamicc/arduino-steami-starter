@@ -65,7 +65,7 @@ Pas de jargon sans explication. Si tu dois employer un mot technique (compiler, 
   - https://wiki.steami.cc/docs/software/arduino/explorer/led-boutons/ : les boutons A, B et MENU et le D-PAD avec `SteamiButtons` ;
   - https://wiki.steami.cc/docs/software/arduino/explorer/ecran/ : l'écran, `SteamiDisplay`, `SteamiScreen` et ses widgets ;
   - https://wiki.steami.cc/docs/software/arduino/explorer/fichiers/ : écrire un fichier, par exemple des mesures, sur le disque USB de la carte ;
-  - https://wiki.steami.cc/docs/software/arduino/explorer/broches/ : le Bluetooth ;
+  - https://wiki.steami.cc/docs/software/arduino/explorer/radio/ : le Bluetooth ;
   - https://wiki.steami.cc/docs/software/arduino/reference/exemples/steami-board/ : les exemples `STEAMI_BOARD`, dont les `Screen*` ;
   - https://wiki.steami.cc/docs/software/arduino/reference/exemples/imp34dt05/ : les exemples du microphone.
 
