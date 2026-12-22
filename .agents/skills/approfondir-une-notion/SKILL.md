@@ -57,6 +57,6 @@ Demande s'il veut vérifier qu'il a compris avec un quiz. S'il accepte, suis la 
 | Boutons avec `SteamiButtons`, D-PAD | https://wiki.steami.cc/docs/software/arduino/explorer/led-boutons/ |
 | Écran : `SteamiDisplay`, `SteamiScreen`, widgets, `SteamiHistory` | https://wiki.steami.cc/docs/software/arduino/explorer/ecran/ |
 | Fichier sur le disque USB de la carte | https://wiki.steami.cc/docs/software/arduino/explorer/fichiers/ |
-| Bluetooth | https://wiki.steami.cc/docs/software/arduino/explorer/broches/ |
+| Bluetooth | https://wiki.steami.cc/docs/software/arduino/explorer/radio/ |
 | Compiler, téléverser, Codespace | https://wiki.steami.cc/docs/software/arduino/outils/codespace/ |
 | Référence du langage Arduino | https://docs.arduino.cc/language-reference/ |
