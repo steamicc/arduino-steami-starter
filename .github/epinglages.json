@@ -1,0 +1,12 @@
+{
+  "titre": "chore: passer à l'{resume}",
+  "checks": { "compiler": "compiler.yml" },
+  "sources": {
+    "image": {
+      "type": "commande",
+      "verifier": "python3 .github/scripts/epingler.py verifier",
+      "appliquer": "python3 .github/scripts/epingler.py appliquer",
+      "lien": "https://github.com/steamicc/arduino-steami-devcontainer/releases/tag/devcontainer-{version}"
+    }
+  }
+}

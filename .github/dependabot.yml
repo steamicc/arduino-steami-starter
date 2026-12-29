@@ -5,7 +5,7 @@
 #
 # GitHub Actions seulement. Non déclaré, volontairement : devcontainers
 # (l'étiquette d'image de .devcontainer/devcontainer.json est suivie par le
-# robot suivre-image).
+# robot epinglages).
 version: 2
 updates:
   - package-ecosystem: github-actions

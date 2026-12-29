@@ -26,7 +26,7 @@ class PrevenirWikiWorkflowTest(unittest.TestCase):
     def test_en_tete(self):
         en_tete = self.texte.split("\nname: prevenir-wiki\n", 1)[0]
         self.assertTrue(en_tete.startswith("# "))
-        for mot in ("suivre-outils-arduino", "wiki_steami", "cron", ".devcontainer/devcontainer.json"):
+        for mot in ("epinglages.yml", "wiki_steami", "cron", ".devcontainer/devcontainer.json"):
             self.assertIn(mot, en_tete)
 
     def test_declencheur_push_de_main_sur_devcontainer_json(self):
@@ -62,10 +62,10 @@ class PrevenirWikiWorkflowTest(unittest.TestCase):
         # Rien d'autre : ni contenu, ni PR, ni workflows.
         self.assertEqual(re.findall(r"permission-[\w-]+", jeton), ["permission-actions"])
 
-    def test_lance_suivre_outils_arduino_du_wiki(self):
+    def test_lance_epinglages_du_wiki(self):
         lancer = etape(self.texte, "Prévenir le wiki")
         self.assertIn("GH_TOKEN: ${{ steps.app.outputs.token }}", lancer)
-        self.assertIn("gh workflow run suivre-outils-arduino.yml -R steamicc/wiki_steami", lancer)
+        self.assertIn("gh workflow run epinglages.yml -R steamicc/wiki_steami", lancer)
         # La cible peut manquer (pas encore créée, renommée) : le cron du wiki
         # rattrape, ce workflow ne vire pas au rouge.
         self.assertRegex(lancer, r"(?m)^        continue-on-error: true$")
