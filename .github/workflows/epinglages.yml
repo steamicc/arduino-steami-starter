@@ -1,0 +1,133 @@
+# =====================================================================
+# epinglages.yml : garde à jour l'image du Codespace du modèle.
+#
+# Ce qui est épinglé : la ligne « image » de .devcontainer/devcontainer.json
+# (ghcr.io/steamicc/arduino-steami-devcontainer:AAAA.MM.N), seule source de la
+# version, que compiler.yml lit aussi. platformio.ini est remplacé par celui de
+# l'image, au même tag ; compiler.yml vérifie qu'ils restent identiques.
+#
+# Une nouvelle image donne une PR (branche chore/epinglages), fusionnée dès que
+# « compiler » est vert. S'il reste rouge, la version est bloquée par une issue
+# `epinglage-bloque`. Fonctionnement : https://github.com/steamicc/epinglages
+# La source est dans .github/epinglages.json, la lecture et l'écriture de la
+# version dans .github/scripts/epingler.py.
+#
+# Lancé par devcontainer-publish.yml (steamicc/arduino-steami-devcontainer)
+# après chaque publication de l'image, à la demande, et une fois par jour en
+# filet (pas plus souvent : le cron est copié dans les dépôts d'élèves).
+#
+# Deux jobs : `preparer` lance le script, sans secret ; `publier` a le jeton de
+# l'App et n'exécute rien de téléchargé.
+#
+# Prérequis : secrets RELEASE_APP_ID et RELEASE_APP_SECRET, App installée sur ce
+# dépôt (Actions, Contents, Issues et Pull requests en écriture), fusion
+# automatique autorisée, et ruleset de main qui exige « compiler » sans que
+# l'App puisse le contourner.
+#
+# Neutralisé dans les dépôts d'élèves créés depuis ce modèle.
+# =====================================================================
+name: epinglages
+
+on:
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: Afficher la décision sans rien écrire
+        type: boolean
+        default: false
+  schedule:
+    - cron: "47 6 * * *"
+  # La CI de la PR est finie : fusion, ou isolement de la version fautive. Sur main, seule une
+  # relance demandée par le moteur l'intéresse.
+  workflow_run:
+    workflows: [compiler]
+    types: [completed]
+    branches: [chore/epinglages, main]
+  # PR fusionnée ou refusée : la suite part aussitôt. Reprise par un humain : plus de fusion seule.
+  pull_request:
+    types: [closed, labeled, synchronize]
+
+permissions: {}
+
+# Un passage lit tout l'état : celui qui attend peut en remplacer un autre sans rien perdre. Un run
+# qui ne fait pas de passage a son propre groupe, sinon il annulerait celui qui attend.
+concurrency:
+  group: >-
+    epinglages${{ (inputs.essai
+    || (github.event_name == 'workflow_run' && (github.event.workflow_run.head_repository.full_name != github.repository
+    || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.run_attempt == 1)))
+    || (github.event_name == 'pull_request' && (github.event.action != 'closed'
+    || github.event.pull_request.head.repo.full_name != github.repository
+    || github.event.pull_request.head.ref != 'chore/epinglages')))
+    && format('-{0}', github.run_id) || '' }}
+  cancel-in-progress: false
+
+jobs:
+  preparer:
+    if: >-
+      github.repository == 'steamicc/arduino-steami-starter' &&
+      (github.event_name != 'workflow_run' || (github.event.workflow_run.head_repository.full_name == github.repository
+      && (github.event.workflow_run.head_branch != 'main' || github.event.workflow_run.run_attempt > 1))) &&
+      (github.event_name != 'pull_request' || (github.event.action == 'closed'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.head.ref == 'chore/epinglages'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      issues: read
+      pull-requests: read
+    outputs:
+      agir: ${{ steps.plan.outputs.agir }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - id: plan
+        uses: steamicc/epinglages/preparer@v1
+
+  publier:
+    needs: preparer
+    if: needs.preparer.outputs.agir == 'true' && !inputs.essai
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: steamicc/epinglages/publier@v1
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          app-secret: ${{ secrets.RELEASE_APP_SECRET }}
+
+  # Tout de suite, sans attendre un passage : la CI peut finir avant lui.
+  laisser:
+    if: >-
+      github.repository == 'steamicc/arduino-steami-starter' &&
+      github.event_name == 'pull_request' && github.event.pull_request.auto_merge &&
+      github.event.pull_request.state == 'open' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'chore/epinglages' &&
+      github.event.sender.login != 'semantic-release-updater[bot]' &&
+      (github.event.action == 'synchronize' || github.event.label.name == 'garder-ouverte')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_SECRET }}
+          permission-contents: write
+          permission-pull-requests: write
+      - run: gh pr merge "$PR" -R "$GITHUB_REPOSITORY" --disable-auto
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR: ${{ github.event.pull_request.number }}
