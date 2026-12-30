@@ -4,6 +4,9 @@ import re
 import unittest
 
 CHEMIN = pathlib.Path(__file__).resolve().parent.parent / ".github" / "workflows" / "prevenir-wiki.yml"
+JETON = "actions/create-github-app-token"
+# Commit complet, puis version en commentaire : la forme que Dependabot met à jour.
+EPINGLAGE = r"^@[0-9a-f]{40} # v\d+\.\d+\.\d+$"
 
 
 def etape(texte, nom):
@@ -53,7 +56,7 @@ class PrevenirWikiWorkflowTest(unittest.TestCase):
     def test_jeton_de_l_app_limite_au_wiki(self):
         jeton = etape(self.texte, "Jeton de l'App")
         self.assertIn("id: app", jeton)
-        self.assertIn("actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0", jeton)
+        self.assertIn(f"uses: {JETON}@", jeton)
         self.assertIn("client-id: ${{ secrets.RELEASE_APP_ID }}", jeton)
         self.assertIn("private-key: ${{ secrets.RELEASE_APP_SECRET }}", jeton)
         self.assertIn("owner: steamicc", jeton)
@@ -61,6 +64,15 @@ class PrevenirWikiWorkflowTest(unittest.TestCase):
         self.assertIn("permission-actions: write", jeton)
         # Rien d'autre : ni contenu, ni PR, ni workflows.
         self.assertEqual(re.findall(r"permission-[\w-]+", jeton), ["permission-actions"])
+
+    def test_jeton_epingle_a_la_meme_version_partout(self):
+        epinglages = {}
+        for chemin in sorted(CHEMIN.parent.glob("*.y*ml")):
+            for suite in re.findall(rf"uses: {JETON}(.*)", chemin.read_text(encoding="utf-8")):
+                with self.subTest(chemin.name):
+                    self.assertRegex(suite, EPINGLAGE)
+                epinglages.setdefault(suite, []).append(chemin.name)
+        self.assertEqual(len(epinglages), 1, epinglages)
 
     def test_lance_epinglages_du_wiki(self):
         lancer = etape(self.texte, "Prévenir le wiki")
