@@ -32,18 +32,18 @@ class CompilerWorkflowTest(unittest.TestCase):
     def setUp(self):
         self.texte = CHEMIN.read_text(encoding="utf-8")
 
-    def test_compiler_ne_saute_jamais_si_image_est_annule(self):
+    def test_build_ne_saute_jamais_si_image_est_annule(self):
         # Un check obligatoire sauté compte comme réussi : si « image » est
-        # annulé, « compiler » doit tourner quand même et échouer (première
+        # annulé, « build » doit tourner quand même et échouer (première
         # étape), d'où always() et non !cancelled().
-        condition = condition_job(self.texte, "compiler")
+        condition = condition_job(self.texte, "build")
         self.assertIsNotNone(condition)
         self.assertIn("always()", condition)
         self.assertNotIn("cancelled()", condition)
         self.assertIn("github.repository == 'steamicc/arduino-steami-starter'", condition)
 
     def test_premiere_etape_exige_que_image_ait_reussi(self):
-        bloc = "\n".join(bloc_job(self.texte, "compiler"))
+        bloc = "\n".join(bloc_job(self.texte, "build"))
         etapes = bloc.split("\n    steps:\n", 1)[1]
         premiere = etapes.split("\n      - ", 1)[0]
         self.assertIn("if: needs.image.result != 'success'", premiere)
@@ -51,7 +51,7 @@ class CompilerWorkflowTest(unittest.TestCase):
 
     def test_platformio_ini_identique_a_celui_de_l_image(self):
         # Dans le job « image » : un écart fait échouer « image », donc
-        # « compiler » (sa première étape), le check exigé.
+        # « build » (sa première étape), un check exigé.
         bloc = "\n".join(bloc_job(self.texte, "image"))
         m = re.search(r"\n      - name: Comparer platformio\.ini à celui de l'image\n(.*?)(?=\n      - |\Z)", bloc, re.S)
         self.assertIsNotNone(m, "étape de comparaison absente du job « image »")
