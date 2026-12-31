@@ -98,3 +98,18 @@ jobs:
         run: steami-compiler
       - name: Vérifier le binaire
         run: test -s .steami/firmware.bin
+
+  # Vert si tous les autres jobs du workflow le sont. Check exigé : ne pas le renommer.
+  ci-ok:
+    name: ci-ok
+    needs: [lint, tests, image, build]
+    if: always() && github.repository == 'steamicc/arduino-steami-starter'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Lire le résultat des autres jobs
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$RESULTS"
+          jq -e 'all(.[]; .result == "success")' <<< "$RESULTS"
