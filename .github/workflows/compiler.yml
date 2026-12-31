@@ -21,6 +21,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Contrôler les workflows (actionlint 1.7.12)
+        run: >-
+          docker run --rm -v "$PWD:/repo:ro" -w /repo
+          rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+          -color -shellcheck= -pyflakes=
       - name: Contrôler les scripts Python (ruff)
         run: pipx run ruff==0.17.6 check --isolated --no-cache --target-version py310 --select F,E9,B --output-format=github .
   tests:
