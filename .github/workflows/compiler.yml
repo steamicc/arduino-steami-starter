@@ -75,6 +75,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Tester la garde du tuteur IA
         run: python3 -m unittest discover -s tests -p 'test_*.py'
+      # Ce job ne tourne que dans le dépôt modèle, pas dans les copies.
+      - name: Contrôler les scripts Python (ruff)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ruff"
+          "$RUNNER_TEMP/ruff/bin/pip" install --quiet ruff==0.17.6
+          "$RUNNER_TEMP/ruff/bin/ruff" check --isolated --no-cache --target-version py310 --select F,E9,B --output-format=github .
       - name: Compiler le programme
         run: steami-compiler
       - name: Vérifier le binaire
