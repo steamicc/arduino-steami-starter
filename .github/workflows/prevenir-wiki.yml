@@ -34,6 +34,7 @@ jobs:
     # tenterait de lancer le robot du wiki.
     if: github.repository == 'steamicc/arduino-steami-starter'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Jeton de l'App
         id: app

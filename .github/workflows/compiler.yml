@@ -20,6 +20,7 @@ jobs:
     # recevrait un courriel d'échec à chaque sauvegarde d'un programme en cours.
     if: github.repository == 'steamicc/arduino-steami-starter'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       etiquette: ${{ steps.lire.outputs.etiquette }}
     steps:
@@ -58,6 +59,7 @@ jobs:
     # « compiler ».
     if: ${{ always() && github.repository == 'steamicc/arduino-steami-starter' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     container:
       # Image minimale quand « image » a échoué, pour que la première étape
       # puisse rapporter l'erreur.
