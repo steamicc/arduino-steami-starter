@@ -1,6 +1,6 @@
 {
   "titre": "chore: passer à l'{resume}",
-  "checks": { "lint": "compiler.yml", "tests": "compiler.yml", "build": "compiler.yml", "pr-title": "pr-title.yml" },
+  "checks": { "ci-ok": "compiler.yml", "check-commit-messages": "check-commits.yml", "pr-title": "pr-title.yml" },
   "sources": {
     "image": {
       "type": "commande",
